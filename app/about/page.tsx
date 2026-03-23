@@ -61,7 +61,7 @@ const About: React.FC = () => {
                 } : {}
             }}
         >
-            <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
+            <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, mt: 10}}>
                 <motion.div
                     initial="initial"
                     animate="animate"
@@ -69,7 +69,7 @@ const About: React.FC = () => {
                 >
                     {/* Hero Section with Image */}
                     <Grid container spacing={4} sx={{ pt: 8, pb: 4 }}>
-                        <Grid item xs={12} md={5}>
+                        <Grid size={{xs: 12, md: 5}}>
                             <motion.div variants={fadeInUp}>
                                 <Box
                                     sx={{
@@ -124,7 +124,7 @@ const About: React.FC = () => {
                             </motion.div>
                         </Grid>
                         
-                        <Grid item xs={12} md={7}>
+                        <Grid size={{ xs: 12, md: 7 }}>
                             <motion.div variants={fadeInUp}>
                                 <Box sx={{ textAlign: { xs: 'center', md: 'left' }, pt: { md: 4 } }}>
                                     <Typography
@@ -177,7 +177,7 @@ const About: React.FC = () => {
                                 content: "Thank you for taking the time to learn more about me. I look forward to connecting with like-minded professionals and exploring opportunities to collaborate in making a difference. Together, we can create meaningful change that honors both data-driven insights and lived experiences. Feel free to reach out to me through the Connect page with any questions, or if you would like a copy of my resume!"
                             }
                         ].map((section, index) => (
-                            <Grid item xs={12} md={6} key={index}>
+                            <Grid size={{ xs: 12, md: 6 }} key={index}>
                                 <motion.div variants={fadeInUp}>
                                     <Card
                                         sx={{

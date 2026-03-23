@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react';
-import { FormControl, Input, InputLabel, FormLabel, FormHelperText, Grid, Typography, Button, Box, TextField, Snackbar, Alert } from '@mui/material'
+import { Typography, Button, Box, TextField, Snackbar, Alert } from '@mui/material'
 import { useYogaTheme } from '../_components/theme-provider'
 
 const Connect: React.FC = () => {
@@ -19,7 +19,7 @@ const Connect: React.FC = () => {
         severity: 'success' as 'success' | 'error'
     });
 
-    const handleChange = (e) => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData((prevData) => ({ ...prevData, [name]: value }));
     };
@@ -37,7 +37,7 @@ const Connect: React.FC = () => {
         setToast({ ...toast, open: false });
     };
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         // Validate required fields
@@ -104,19 +104,19 @@ const Connect: React.FC = () => {
     };
 
     return (
-        <Grid container columnSpacing={{xs: 2, sm: 3, md: 4, lg: 24, xl: 36}} sx={{ width: '100vw', height: '100%', maxWidth: '100vw', margin: 0, justifyContent: 'center', alignItems: 'center', mt: 20}}>
-            <Grid item xs={12} sm={12} md={12} lg={12} xl={6} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', boxSizing: 'border-box' }}>
-                <Grid container direction='column' spacing={2}>
+        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', xl: 'row' }, gap: { xs: 2, sm: 3, md: 4, lg: 24, xl: 36 }, width: '100vw', height: '100%', maxWidth: '100vw', margin: 0, justifyContent: 'center', alignItems: 'center', mt: 20}}>
+            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', boxSizing: 'border-box' }}>
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                     <Typography variant="h5" align="center">
                         Have questions, want to connect, or would like a copy of my resume?
                     </Typography>
                     <Typography variant='h6' align='center'>
                         Send me an email!
                     </Typography>
-                </Grid>
-            </Grid>
-            <Grid item xs={12} sm={12} md={12} lg={12} xl={6} sx={{display: 'flex', justifyContent: 'center', alignItems: 'center', boxSizing: 'border-box', width: {xs: '60vw', sm: '60vw', md: '60vw', lg: '40vw', xl: '40vw'}, backgroundColor: colors.surface, p:4, borderRadius: 3}}>
-                <Grid container direction='row' spacing={2}>
+                </Box>
+            </Box>
+            <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center', boxSizing: 'border-box', width: {xs: '60vw', sm: '60vw', md: '60vw', lg: '40vw', xl: '40vw'}, backgroundColor: colors.surface, p:4, borderRadius: 3}}>
+                <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: 2 }}>
                     <TextField
                     label="Name"
                     name="name"
@@ -152,11 +152,13 @@ const Connect: React.FC = () => {
                     fullWidth
                     required
                 />
-                <Button type="submit" variant="contained" onClick={handleSubmit} sx={{width: '100%', height: '5vh', backgroundColor: colors.primary}}>
-                    Send Message
-                </Button>
-                </Grid>
-            </Grid>
+                <form onSubmit={handleSubmit} style={{ width: '100%' }}>
+                    <Button type="submit" variant="contained" sx={{width: '100%', height: '5vh', backgroundColor: colors.primary}}>
+                        Send Message
+                    </Button>
+                </form>
+                </Box>
+            </Box>
             
             <Snackbar 
                 open={toast.open} 
@@ -172,7 +174,7 @@ const Connect: React.FC = () => {
                     {toast.message}
                 </Alert>
             </Snackbar>
-        </Grid>
+        </Box>
     );
 };
 

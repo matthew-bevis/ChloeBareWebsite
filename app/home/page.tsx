@@ -5,7 +5,6 @@ import Image from 'next/image';
 import React from 'react';
 import { motion } from 'framer-motion';
 import BioText from './bio_text';
-import About from '../about/page';
 import Timeline from '../_components/timeline';
 import { useYogaTheme } from '../_components/theme-provider';
 
@@ -15,7 +14,7 @@ const Home: React.FC = () => {
     const fadeInUp = {
         initial: { opacity: 0, y: 60 },
         animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.8, ease: "easeOut" }
+        transition: { duration: 0.8, ease: [0.6, -0.05, 0.01, 0.99] as const }
     };
 
     return (
@@ -59,7 +58,7 @@ const Home: React.FC = () => {
                 <Grid container sx={{ minHeight: '100vh', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', pt: 8, pb: 4 }}>
                     {/* Name Section */}
                     <motion.div {...fadeInUp}>
-                        <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mb: 4 }}>
+                        <Grid size={{ xs: 12 }} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mb: 4 }}>
                             <Typography
                                 variant="h1"
                                 sx={{
@@ -81,7 +80,7 @@ const Home: React.FC = () => {
                         {...fadeInUp}
                         transition={{ ...fadeInUp.transition, delay: 0.3 }}
                     >
-                        <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mb: 6 }}>
+                        <Grid size={{ xs: 12 }} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mb: 6 }}>
                             <Box
                                 sx={{
                                     position: 'relative',
@@ -148,7 +147,7 @@ const Home: React.FC = () => {
                         {...fadeInUp}
                         transition={{ ...fadeInUp.transition, delay: 0.6 }}
                     >
-                        <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mb: 8 }}>
+                        <Grid size={{ xs: 12 }} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mb: 8 }}>
                             <Typography
                                 variant="h4"
                                 sx={{

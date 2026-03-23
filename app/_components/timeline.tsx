@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react';
-import { Box, Typography, Container, Grid } from '@mui/material';
+import { Box, Typography, Container } from '@mui/material';
 import { motion } from 'framer-motion';
 import { useYogaTheme } from '../_components/theme-provider';
 import { School, Work, SelfImprovement, FavoriteBorder } from '@mui/icons-material';
@@ -77,7 +77,7 @@ const Timeline: React.FC = () => {
       scale: 1,
       transition: {
         duration: 0.8,
-        ease: "easeOut"
+        ease: [0.6, -0.05, 0.01, 0.99] as const
       }
     }
   };
