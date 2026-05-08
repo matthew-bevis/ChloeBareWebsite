@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "./_components/header";
 import Footer from "./_components/footer";
 import { YogaThemeProvider } from "./_components/theme-provider";
-import { YogaThemeToggle } from "./_components/theme-toggle";
+import ConditionalLayout from "./_components/conditional-layout";
 
 export const metadata: Metadata = {
   title: "Chloe Bare • Social Services Professional",
@@ -26,12 +25,10 @@ export default function RootLayout({
         flexDirection: 'column'
       }}>
         <YogaThemeProvider>
-          <Header/>
-          <main style={{ flex: '1 0 auto', position: 'relative' }}>
+          <ConditionalLayout>
             {children}
-          </main>
+          </ConditionalLayout>
           <Footer/>
-          <YogaThemeToggle />
         </YogaThemeProvider>
       </body>
     </html>
