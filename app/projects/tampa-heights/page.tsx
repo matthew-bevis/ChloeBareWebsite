@@ -34,8 +34,6 @@ const StorySection: React.FC<StorySectionProps> = ({
     <Box
         sx={{
             position: 'relative',
-            whiteSpace: 'pre-wrap',
-            tabSize: 4,
             py: { xs: 8, md: 12 },
             backgroundColor: backgroundColor || '#1a202c',
         }}
@@ -46,7 +44,7 @@ const StorySection: React.FC<StorySectionProps> = ({
                 position: 'relative', 
                 zIndex: 2,
                 py: { xs: 1, md: 2 },
-                maxWidth: '75vw',
+                maxWidth: { xs: '92vw', md: '88vw', lg: '75vw' },
                 mx: 'auto'
             }}
         >
@@ -97,13 +95,16 @@ const StorySection: React.FC<StorySectionProps> = ({
                         fontSize: { xs: '1.1rem', md: '1.25rem' },
                         lineHeight: 1.7,
                         color: 'rgba(255, 255, 255, 0.9)',
+                        whiteSpace: 'normal',
+                        overflowWrap: 'anywhere',
+                        wordBreak: 'break-word',
                         '& br': { lineHeight: 1 },
                         '& pre': { 
                             fontFamily: 'inherit',
                             fontSize: 'inherit',
                             color: 'inherit',
                             margin: 0,
-                            whiteSpace: 'pre-wrap'
+                            whiteSpace: 'normal'
                         }
                     }}
                     dangerouslySetInnerHTML={{ __html: content }}
@@ -279,15 +280,15 @@ const TampaHeightsProject: React.FC = () => {
                     @media (min-width: 1200px) {
                         .th-nebraska-wrap {
                             display: grid;
-                            grid-template-columns: 720px 50%;
+                            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
                             gap: 20px;
-                            align-items: start;
-                            width: calc(100% + 540px);
-                            margin-left: -150px;
+                            align-items: center;
+                            width: 100%;
+                            margin-left: 0;
                         }
 
                         .th-nebraska-img {
-                            max-width: 720px;
+                            max-width: 100%;
                             margin: 0;
                         }
                     }
@@ -302,7 +303,7 @@ const TampaHeightsProject: React.FC = () => {
                 <style>
                     .th-streetcars-wrap {
                         display: block;
-                        margin-top: -20px;
+                        margin-top: 20px;
                     }
 
                     .th-streetcars-img {
@@ -317,16 +318,16 @@ const TampaHeightsProject: React.FC = () => {
                     @media (min-width: 1200px) {
                         .th-streetcars-wrap {
                             display: grid;
-                            grid-template-columns: 45% 720px;
+                            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
                             gap: 20px;
-                            align-items: start;
-                            width: calc(100% + 720px);
-                            margin-left: -150px;
+                            align-items: center;
+                            width: 100%;
+                            margin-left: 0;
                         }
 
                         .th-streetcars-img {
-                            max-width: 720px;
-                            margin-top: -40px;
+                            max-width: 100%;
+                            margin-top: 0;
                         }
                     }
                 </style>
@@ -340,9 +341,9 @@ const TampaHeightsProject: React.FC = () => {
                     </div>
                 </div>
 
-                <div style='text-align: center; margin-top: -40px;'>
+                <div style='text-align: center; margin-top: 24px;'>
                     <div style='width: 70vw; max-width: none; margin-left: calc(50% - 35vw); justify-content: center; display: flex; flex-direction: column; align-items: center;'>
-                        <img src='/static/images/Seventh.webp' alt='Seventh Avenue, Tampa Heights, Tampa, 1910' style='width: 100%; height: auto; border-radius: 8px; margin-bottom: 16px; display: block;' />
+                        <img src='/static/images/Seventh.webp' alt='Seventh Avenue, Tampa Heights, Tampa, 1910' style='width: 100%; height: auto; border-radius: 8px; margin-bottom: 16px; display: block; margin-top: 60px;' />
                         <div style='font-style: italic; color: rgba(255, 255, 255, 0.8);'>Seventh Avenue, Tampa Heights, Tampa (Dunn, 1910)</div>
                     </div>
                 </div>
@@ -365,15 +366,15 @@ const TampaHeightsProject: React.FC = () => {
                     @media (min-width: 1200px) {
                         .th-east-frances-wrap {
                             display: grid;
-                            grid-template-columns: 720px 45%;
-                            gap: 20px;
-                            align-items: start;
-                            width: calc(100% + 540px);
-                            margin-left: -150px;
+                            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+                            gap: 40px;
+                            align-items: center;
+                            width: 100%;
+                            margin-left: 0;
                         }
 
                         .th-east-frances-img {
-                            max-width: 720px;
+                            max-width: 100%;
                             margin: 0;
                         }
                     }
@@ -403,16 +404,16 @@ const TampaHeightsProject: React.FC = () => {
                     @media (min-width: 1200px) {
                         .th-columbus-wrap {
                             display: grid;
-                            grid-template-columns: 45% 720px;
+                            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
                             gap: 20px;
-                            align-items: start;
-                            width: calc(100% + 720px);
-                            margin-left: -150px;
+                            align-items: center;
+                            width: 100%;
+                            margin-left: 0;
                         }
 
                         .th-columbus-img {
-                            max-width: 720px;
-                            margin-top: -25px;
+                            max-width: 100%;
+                            margin-top: 0;
                         }
                     }
                 </style>
@@ -452,15 +453,15 @@ const TampaHeightsProject: React.FC = () => {
                     @media (min-width: 1200px) {
                         .th-neighborhood-wrap {
                             display: grid;
-                            grid-template-columns: 720px 48%;
+                            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
                             gap: 20px;
-                            align-items: start;
-                            width: calc(100% + 540px);
-                            margin-left: -150px;
+                            align-items: center;
+                            width: 100%;
+                            margin-left: 0;
                         }
 
                         .th-neighborhood-img {
-                            max-width: 720px;
+                            max-width: 100%;
                             margin: 0 0 0;
                         }
                     }
@@ -479,6 +480,7 @@ const TampaHeightsProject: React.FC = () => {
                 <br /> 
                 <div style='padding: 32px 0; text-align: center;'>
                     <img src='/static/images/TampaHeightsProject.jpg' alt='Tampa Heights Project' style='width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto;' />
+                    <div style='font-style: italic; color: rgba(255, 255, 255, 0.8);'>Tampa Heights project gets $21.5 million in funding (Staff, 2017)</div>
                 </div>
                 <span>   </span>Today, Tampa Heights is a re-emerging neighborhood having been shaped by both intentional planning efforts and market-driven redevelopment. Physically, the neighborhood has retained many of its streetcar-era characteristics, most notably its relatively compact grid street pattern, and historic housing stock. It has simultaneously accommodated the designation of a historic district, new infill development, and projects aimed at bringing mixed-use development to the area. A diverse and vibrant neighborhood, Tampa Heights has experienced continued public and private investment, along with strong contribution from residents. However, these changes have not come without tensions, as rising property values, redevelopment pressures, and ongoing debates over growth and preservation continue to shape its trajectory. Shifts in the built environment have been closely linked to those in the social landscape, raising important questions around equity and gentrification. 
                 <br />
