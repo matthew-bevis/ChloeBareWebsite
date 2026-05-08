@@ -342,7 +342,7 @@ const TampaHeightsProject: React.FC = () => {
 
                 <div style='text-align: center; margin-top: -40px;'>
                     <div style='width: 70vw; max-width: none; margin-left: calc(50% - 35vw); justify-content: center; display: flex; flex-direction: column; align-items: center;'>
-                        <img src='/static/images/seventh.jpg' alt='Seventh Avenue, Tampa Heights, Tampa, 1910' style='width: 100%; height: auto; border-radius: 8px; margin-bottom: 16px; display: block;' />
+                        <img src='/static/images/Seventh.webp' alt='Seventh Avenue, Tampa Heights, Tampa, 1910' style='width: 100%; height: auto; border-radius: 8px; margin-bottom: 16px; display: block;' />
                         <div style='font-style: italic; color: rgba(255, 255, 255, 0.8);'>Seventh Avenue, Tampa Heights, Tampa (Dunn, 1910)</div>
                     </div>
                 </div>
